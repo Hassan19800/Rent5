@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة الإيجار القديم</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            text-align: center;
+            padding: 10px;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 15px;
+            margin: auto;
+            max-width: 480px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+        img { max-width: 120px; width: 30%; height: auto; }
+        #mainHeading {
+            color: red;
+            font-size: 18px;
+            margin-bottom: 20px;
+            line-height: 1.3em;
+        }
+        label {
+            display: block;
+            margin-top: 12px;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        #rent164Label, #sevenYearsRentLabel {
+            color: red;
+            font-size: 18px;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+        input[readonly] { background: #eee; }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <img src="90.png" alt="لوجو">
+
+        <h1 id="mainHeading">حاسبة الإيجار الجديد هدية من قناة "حسن أبو الحسن" وقناة "أخبار مصر الأن"</h1>
+
+        <!-- نوع المنطقة -->
+        <label for="areaType">نوع المنطقة</label>
+        <select id="areaType">
+            <option value="متميزة">متميزة</option>
+            <option value="متوسطة">متوسطة</option>
+            <option value="اقتصادية">اقتصادية</option>
+        </select>
+
+        <!-- القيمة الإيجارية الحالية -->
+        <label for="currentRent">القيمة الإيجارية الحالية</label>
+        <input type="number" id="currentRent" min="0">
+
+        <!-- قانون 164 -->
+        <label id="rent164Label">القيمة الإيجارية وفقاً لقانون 164 لسنة 2025</label>
+        <input type="number" id="rent164" readonly>
+
+        <!-- الإيجار 2025-2026 -->
+        <label>الإيجار في ديسمبر 2025</label>
+        <input type="number" id="dec2025" readonly>
+
+        <label>الإيجار في يناير 2026</label>
+        <input type="number" id="jan2026" readonly>
+
+        <label>الإيجار في فبراير 2026</label>
+        <input type="number" id="feb2026" readonly>
+
+        <!-- السنوات السبع -->
+        <label>الإيجار في السنة الأولى</label>
+        <input type="number" id="year1" readonly>
+
+        <label>الإيجار في السنة الثانية</label>
+        <input type="number" id="year2" readonly>
+
+        <label>الإيجار في السنة الثالثة</label>
+        <input type="number" id="year3" readonly>
+
+        <label>الإيجار في السنة الرابعة</label>
+        <input type="number" id="year4" readonly>
+
+        <label>الإيجار في السنة الخامسة</label>
+        <input type="number" id="year5" readonly>
+
+        <label>الإيجار في السنة السادسة</label>
+        <input type="number" id="year6" readonly>
+
+        <label>الإيجار في السنة السابعة</label>
+        <input type="number" id="year7" readonly>
+
+    </div>
+
+    <script>
+        const areaType = document.getElementById("areaType");
+        const currentRent = document.getElementById("currentRent");
+        const rent164 = document.getElementById("rent164");
+
+        const dec2025 = document.getElementById("dec2025");
+        const jan2026 = document.getElementById("jan2026");
+        const feb2026 = document.getElementById("feb2026");
+
+        const year1 = document.getElementById("year1");
+        const year2 = document.getElementById("year2");
+        const year3 = document.getElementById("year3");
+        const year4 = document.getElementById("year4");
+        const year5 = document.getElementById("year5");
+        const year6 = document.getElementById("year6");
+        const year7 = document.getElementById("year7");
+
+        function calculateRent() {
+            const currentValue = parseInt(currentRent.value) || 0;
+            let newRent = 0;
+
+            // حساب القيمة الإيجارية حسب نوع المنطقة
+            if (areaType.value === "متميزة") {
+                newRent = currentValue * 20;
+                if (newRent < 1000) newRent = 1000;
+            } else if (areaType.value === "متوسطة") {
+                newRent = currentValue * 10;
+                if (newRent < 400) newRent = 400;
+            } else if (areaType.value === "اقتصادية") {
+                newRent = currentValue * 10;
+                if (newRent < 250) newRent = 250;
+            }
+
+            // قانون 164
+            rent164.value = newRent;
+
+            // الإيجار حسب المعادلة الجديدة
+            const adjustedRent = 2 * newRent - 250;
+            dec2025.value = adjustedRent;
+            jan2026.value = adjustedRent;
+            feb2026.value = adjustedRent;
+
+            // السنوات السبع (مع التعديل الجديد)
+            year1.value = newRent;
+            year2.value = Math.round(year1.value * 1.15);
+            year3.value = Math.round(year2.value * 1.15);
+            year4.value = Math.round(year3.value * 1.15);
+            year5.value = Math.round(year4.value * 1.15);
+            year6.value = Math.round(year5.value * 1.15);
+            year7.value = Math.round(year6.value * 1.15);
+        }
+
+        areaType.addEventListener("change", calculateRent);
+        currentRent.addEventListener("input", calculateRent);
+    </script>
+
+</body>
+</html>
